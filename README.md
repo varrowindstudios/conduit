@@ -13,7 +13,9 @@ Conduit is a Mac app that lives in the menu bar, and an app for your devices. Ch
 - An Apple account added to Xcode
 - [Tailscale](https://tailscale.com/download), which is free for personal use
 
-The [Installation Guide](Installation%20Guide.md) explains how to set everything up.
+Download Conduit from the [latest release](https://github.com/varrowindstudios/conduit/releases/latest). The [Installation Guide](Installation%20Guide.md) explains how to set everything up.
+
+Vision Pro support is new, and has only been tried in Apple's simulator so far.
 
 ## Build it yourself
 
@@ -24,16 +26,17 @@ The [Installation Guide](Installation%20Guide.md) explains how to set everything
    BUNDLE_ID_PREFIX = com.yourcompany
    ```
 
-2. Open `Conduit.xcodeproj` and run **Conduit for Mac**. To use it without Xcode, choose **Product > Show Build Folder in Finder** and copy **Conduit** from the **Products** folder to **Applications**.
+2. Open `Conduit.xcodeproj` and run **Conduit for Mac**. To use it without Xcode, choose **Product > Show Build Folder in Finder** and copy **Conduit** from **Products > Debug** to **Applications**.
 3. Choose **Set Up Conduit…** in its menu. It installs the app on your device.
 
 Conduit uses only Apple's frameworks. There are no packages to download.
 
 ## Privacy and security
 
-- Your Mac and your devices talk over your own Tailscale network. Conduit has no server of its own and collects nothing.
+- Your Mac and your devices talk over your own Tailscale network. Conduit has no online service of its own and collects nothing.
+- On your local network, Conduit announces your Mac's Tailscale name, so that your devices can wake it. Xcode's tools also install apps on nearby devices over it.
 - Only devices signed in to Tailscale with the same account as your Mac can use it.
-- An App Store Connect key stays in your Mac's keychain. Only Xcode's own tool gets to use it.
+- An App Store Connect key is kept in your Mac's keychain. Xcode's own tool gets a temporary copy during an upload, which is deleted afterwards.
 - Building a project runs its build scripts, as Xcode does. Only add projects that you trust.
 
 To report a security problem, use **Report a vulnerability** on this repository's **Security** page instead of opening an issue.

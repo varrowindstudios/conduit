@@ -11,9 +11,11 @@ Conduit builds your Xcode projects on your Mac and installs them on your iPhone,
 - An Apple account added to Xcode. A paid developer account works best. With a free one, apps stop opening after 7 days, until you install them again.
 - A Tailscale account, which is free for personal use
 
+Vision Pro support is new, and has only been tried in Apple's simulator so far.
+
 ## 1. Install the Mac app
 
-1. Build the Mac app from its source code, as the [README](https://github.com/varrowindstudios/conduit#build-it-yourself) explains. If someone gave you a disk image instead, drag **Conduit** from it to the **Applications** folder.
+1. Download the disk image from the [latest release](https://github.com/varrowindstudios/conduit/releases/latest), open it and drag **Conduit** to the **Applications** folder. If you were given the disk image, you don't have to download it. You can also [build it yourself](https://github.com/varrowindstudios/conduit#build-it-yourself).
 2. Open it. Its wormhole icon appears in the menu bar at the top of your screen.
 3. Click the icon and choose **Set Up Conduit…**
 
@@ -56,9 +58,11 @@ If the project has several schemes, choose the one to build in its menu. Run the
 2. Choose **Run**. Your Mac builds the project. It doesn't have to be open in Xcode.
 3. If your device asks, choose **Install**.
 
-You can unplug the cable now. This works from anywhere, as long as your Mac is on and Tailscale is on for both devices. Choose **Open at Login** in Conduit's Mac menu so that it's always ready.
+You can unplug the cable now. This works from anywhere, as long as your Mac is awake and Tailscale is on for both devices. Choose **Open at Login** in Conduit's Mac menu so that it opens by itself.
 
-**Optional:** to use **Archive**, which uploads to TestFlight, choose **App Store Connect Key…** in the Mac menu and add your key.
+Conduit tries to wake a sleeping Mac, but that only works on the same local network, and usually needs an Apple TV or HomePod there. To build while you're away, keep your Mac from sleeping in **System Settings > Energy**, or **Battery > Options** on a MacBook.
+
+**Optional:** to use **Archive**, which uploads to TestFlight, you need a paid developer account. Choose **App Store Connect Key…** in the Mac menu and add your key.
 
 ## If something doesn't work
 
@@ -71,4 +75,4 @@ You can unplug the cable now. This works from anywhere, as long as your Mac is o
 | There's no Developer Mode setting | Connect your device, open Xcode and choose **Window > Devices and Simulators**. Then look again. |
 | Conduit stopped opening on your device | Connect your device and choose **Install on Device…** in the Mac menu. |
 
-**To update Conduit,** quit it, get the new version the same way as in step 1, replace the old one and open it. Then connect your device and choose **Install on Device…**
+**To update Conduit,** quit it, replace it in Applications with the new version and open it. Then connect your device and choose **Install on Device…**
