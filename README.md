@@ -24,7 +24,7 @@ The [Installation Guide](Installation%20Guide.md) explains how to set everything
    BUNDLE_ID_PREFIX = com.yourcompany
    ```
 
-2. Open `Conduit.xcodeproj` and run **Conduit for Mac**.
+2. Open `Conduit.xcodeproj` and run **Conduit for Mac**. To use it without Xcode, choose **Product > Show Build Folder in Finder** and copy **Conduit** from the **Products** folder to **Applications**.
 3. Choose **Set Up Conduit…** in its menu. It installs the app on your device.
 
 Conduit uses only Apple's frameworks. There are no packages to download.

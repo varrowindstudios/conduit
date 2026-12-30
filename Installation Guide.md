@@ -13,7 +13,7 @@ Conduit builds your Xcode projects on your Mac and installs them on your iPhone,
 
 ## 1. Install the Mac app
 
-1. Drag **Conduit** to the **Applications** folder.
+1. Build the Mac app from its source code, as the [README](https://github.com/varrowindstudios/conduit#build-it-yourself) explains. If someone gave you a disk image instead, drag **Conduit** from it to the **Applications** folder.
 2. Open it. Its wormhole icon appears in the menu bar at the top of your screen.
 3. Click the icon and choose **Set Up Conduit…**
 
@@ -71,4 +71,4 @@ You can unplug the cable now. This works from anywhere, as long as your Mac is o
 | There's no Developer Mode setting | Connect your device, open Xcode and choose **Window > Devices and Simulators**. Then look again. |
 | Conduit stopped opening on your device | Connect your device and choose **Install on Device…** in the Mac menu. |
 
-**To update Conduit,** quit it, replace it in Applications with the new version and open it. Then connect your device and choose **Install on Device…**
+**To update Conduit,** quit it, get the new version the same way as in step 1, replace the old one and open it. Then connect your device and choose **Install on Device…**
