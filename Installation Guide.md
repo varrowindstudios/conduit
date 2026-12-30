@@ -75,4 +75,4 @@ Conduit tries to wake a sleeping Mac, but that only works on the same local netw
 | There's no Developer Mode setting | Connect your device, open Xcode and choose **Window > Devices and Simulators**. Then look again. |
 | Conduit stopped opening on your device | Connect your device and choose **Install on Device…** in the Mac menu. |
 
-**To update Conduit,** quit it, replace it in Applications with the new version and open it. Then connect your device and choose **Install on Device…**
+**To update Conduit,** choose **Check for Updates…** in the Mac menu. Then connect your device and choose **Install on Device…** Version 1.0 can't update itself, so quit it, replace it in Applications with the new version and open that.

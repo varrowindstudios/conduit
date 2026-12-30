@@ -6,7 +6,7 @@ struct CDTMacApp: App {
 
     var body: some Scene {
         MenuBarExtra("Conduit", image: "MenuBarIcon") {
-            CDTMenu(host: delegate.host, chooseProjects: delegate.chooseProjects)
+            CDTMenu(host: delegate.host, updater: delegate.updater, chooseProjects: delegate.chooseProjects)
         }
         Window("Set Up Conduit", id: CDTSetupView.window) {
             CDTSetupView(host: delegate.host)

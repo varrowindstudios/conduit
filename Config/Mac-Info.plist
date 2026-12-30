@@ -2,6 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>SUFeedURL</key>
+	<string>$(UPDATE_FEED)</string>
+	<key>SUPublicEDKey</key>
+	<string>$(UPDATE_KEY)</string>
+	<key>SURequireFeedBundleIdentifier</key>
+	<true/>
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>SUAllowsPackageUpdates</key>
+	<false/>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_conduit._tcp</string>

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CDTMenu: View {
     let host: CDTHost
+    let updater: CDTUpdater?
     let chooseProjects: () -> Void
     @Environment(\.openWindow) private var openWindow
 
@@ -34,6 +35,11 @@ struct CDTMenu: View {
         Button("App Store Connect Key…") { open(CDTKeyView.window) }
         CDTLoginToggle()
         Divider()
+        if let updater {
+            Button(updater.hasFoundUpdate ? "Update Available…" : "Check for Updates…", action: updater.check)
+                .disabled(!updater.canCheck)
+            Divider()
+        }
         Button("Quit Conduit") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }

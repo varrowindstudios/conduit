@@ -7,4 +7,12 @@
 DEVELOPMENT_TEAM =
 BUNDLE_ID_PREFIX = com.example
 
+// Where the Mac app looks for updates, and the public key that they have to match. Without them it doesn't look, so the
+// official version never replaces your own. To offer updates for yours, add these to the same file:
+//
+//   UPDATE_FEED = https:/$()/github.com/you/conduit/releases/latest/download/appcast.xml
+//   UPDATE_KEY = the public key that Sparkle's generate_keys tool prints
+UPDATE_FEED =
+UPDATE_KEY =
+
 #include? "Local.xcconfig"

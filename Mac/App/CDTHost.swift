@@ -63,6 +63,9 @@ final class CDTHost {
         return identity
     }
 
+    /// Whether something is being built, uploaded or installed on a device.
+    var isWorking: Bool { !jobs.isEmpty || installer.isInstalling }
+
     // MARK: Starting and stopping
 
     func start() {
@@ -95,6 +98,14 @@ final class CDTHost {
         server?.stop()
         beacon?.stop()
         await tailscale.stopSharing()
+    }
+
+    /// More work can start while it waits.
+    func finishWork() async {
+        while isWorking {
+            for job in jobs.values { await job.value }
+            await installer.finish()
+        }
     }
 
     /// Repeated, because Tailscale can be turned on, off or signed in to at any time.

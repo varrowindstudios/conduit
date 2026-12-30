@@ -2,10 +2,18 @@ import AppKit
 
 @MainActor
 final class CDTAppDelegate: NSObject, NSApplicationDelegate {
-    let host = CDTHost()
+    let host: CDTHost
+    let updater: CDTUpdater?
+
+    override init() {
+        host = CDTHost()
+        updater = CDTUpdater(host: host)
+        super.init()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         host.start()
+        updater?.start()
     }
 
     /// Projects dropped on the app or opened with it.

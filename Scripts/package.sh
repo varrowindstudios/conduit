@@ -5,16 +5,22 @@
 #   Scripts/package.sh <notary profile>
 #
 # Make the profile once with: xcrun notarytool store-credentials
+#
+# With an UPDATE_FEED on GitHub (see Config/Signing.xcconfig), it also makes the appcast that tells older versions about
+# this one. Attach both files to a release with the tag v<version>. The key comes from Sparkle's generate_keys, with the
+# Mac app's bundle identifier as its --account.
 set -euo pipefail
 profile=${1:?"Usage: Scripts/package.sh <notary profile>"}
 cd "${0:A:h}/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-project=(-project Conduit.xcodeproj -scheme "Conduit for Mac")
+# Xcode would look for a GitHub password in the keychain, but Sparkle's download is public.
+project=(-project Conduit.xcodeproj -scheme "Conduit for Mac" -packageAuthorizationProvider netrc)
 
 setting() { xcodebuild $project -showBuildSettings 2>/dev/null | sed -n "s/^ *$1 = //p" | head -1 }
 team=$(setting DEVELOPMENT_TEAM)
 version=$(setting MARKETING_VERSION)
+feed=$(setting UPDATE_FEED)
 
 echo "Building Conduit $version…"
 xcodebuild $project -configuration Release -destination "generic/platform=macOS" \
@@ -38,7 +44,8 @@ cp "Installation Guide.md" "$work/Image/"
 
 echo "Making the disk image…"
 mkdir -p Packages
-image="Packages/Conduit $version.dmg"
+# GitHub changes spaces in file names, and the appcast has to have the right one.
+image="Packages/Conduit-$version.dmg"
 hdiutil create -volname Conduit -srcfolder "$work/Image" -format UDZO -ov -quiet "$image"
 codesign --sign "Developer ID Application" --timestamp "$image"
 
@@ -47,3 +54,16 @@ xcrun notarytool submit "$image" --keychain-profile "$profile" --wait
 xcrun stapler staple -q "$image"
 spctl --assess --type open --context context:primary-signature "$image"
 echo "Ready: $PWD/$image"
+
+if [[ -n $feed ]]; then
+    echo "Signing the update…"
+    packages="$(setting BUILD_DIR)"
+    mkdir "$work/Updates"
+    cp "$image" "$work/Updates/"
+    "${packages%/Build/*}/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_appcast" \
+        --account "$(setting PRODUCT_BUNDLE_IDENTIFIER)" \
+        --download-url-prefix "${feed%/latest/download/*}/download/v$version/" \
+        --link "${feed%/releases/*}" -o "$work/appcast.xml" "$work/Updates"
+    mv "$work/appcast.xml" Packages/
+    echo "Ready: $PWD/Packages/appcast.xml"
+fi

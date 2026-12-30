@@ -9,9 +9,9 @@
 /* Begin PBXBuildFile section */
 		CD0000000000000000000060 /* Shared in iPhone App */ = {isa = PBXBuildFile; fileRef = CD0000000000000000000050 /* Shared */; };
 		CD0000000000000000000061 /* iPhone in iPhone App */ = {isa = PBXBuildFile; fileRef = CD0000000000000000000051 /* iPhone */; };
-		CD0000000000000000000062 /* project.pbxproj in iPhone App Project */ = {isa = PBXBuildFile; fileRef = CD0000000000000000000052 /* project.pbxproj */; };
 		CD0000000000000000000063 /* iPhone-Info.plist in iPhone App Config */ = {isa = PBXBuildFile; fileRef = CD0000000000000000000008 /* iPhone-Info.plist */; };
 		CD0000000000000000000064 /* Signing.xcconfig in iPhone App Config */ = {isa = PBXBuildFile; fileRef = CD0000000000000000000018 /* Signing.xcconfig */; };
+		CD0000000000000000000070 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = CD0000000000000000000072 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -25,17 +25,6 @@
 				CD0000000000000000000061 /* iPhone in iPhone App */,
 			);
 			name = "iPhone App";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		CD0000000000000000000021 /* iPhone App Project */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "iPhone App/Conduit.xcodeproj";
-			dstSubfolderSpec = 7;
-			files = (
-				CD0000000000000000000062 /* project.pbxproj in iPhone App Project */,
-			);
-			name = "iPhone App Project";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		CD0000000000000000000022 /* iPhone App Config */ = {
@@ -60,7 +49,6 @@
 		CD0000000000000000000040 /* Conduit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Conduit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CD0000000000000000000050 /* Shared */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Shared; sourceTree = SOURCE_ROOT; };
 		CD0000000000000000000051 /* iPhone */ = {isa = PBXFileReference; lastKnownFileType = folder; path = iPhone; sourceTree = SOURCE_ROOT; };
-		CD0000000000000000000052 /* project.pbxproj */ = {isa = PBXFileReference; lastKnownFileType = text; name = project.pbxproj; path = Conduit.xcodeproj/project.pbxproj; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -93,6 +81,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CD0000000000000000000070 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -135,7 +124,6 @@
 			children = (
 				CD0000000000000000000050 /* Shared */,
 				CD0000000000000000000051 /* iPhone */,
-				CD0000000000000000000052 /* project.pbxproj */,
 			);
 			name = "iPhone App";
 			sourceTree = "<group>";
@@ -184,6 +172,9 @@
 				CD0000000000000000000004 /* Mac */,
 			);
 			name = "Conduit for Mac";
+			packageProductDependencies = (
+				CD0000000000000000000072 /* Sparkle */,
+			);
 			productName = Conduit;
 			productReference = CD0000000000000000000040 /* Conduit.app */;
 			productType = "com.apple.product-type.application";
@@ -207,6 +198,9 @@
 			);
 			mainGroup = CD0000000000000000000005;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CD0000000000000000000071 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CD0000000000000000000006 /* Products */;
 			projectDirPath = "";
@@ -234,6 +228,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		CD0000000000000000000021 /* iPhone App Project */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_FILE_PATH)/project.pbxproj",
+			);
+			name = "iPhone App Project";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/iPhone App/Conduit.xcodeproj/project.pbxproj",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/zsh;
+			shellScript = "# Leaves Sparkle out of the copy, so that installing the iPhone app doesn't have to download it first.\nset -euo pipefail\nwithout() { plutil -remove \"objects.CD00000000000000000000$1\" -o - - }\nplutil -convert xml1 -o - \"$SCRIPT_INPUT_FILE_0\" | without 01.packageReferences | without 44.packageProductDependencies \\\n    | without 70 | without 71 | without 72 > \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		CD0000000000000000000011 /* Sources */ = {
@@ -355,7 +368,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				ONLY_ACTIVE_ARCH = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -378,7 +391,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -418,6 +431,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CD0000000000000000000071 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CD0000000000000000000072 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CD0000000000000000000071 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = CD0000000000000000000001 /* Project object */;
 }

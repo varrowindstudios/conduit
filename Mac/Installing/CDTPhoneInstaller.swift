@@ -96,10 +96,12 @@ final class CDTPhoneInstaller {
         }
     }
 
+    func finish() async { await job?.value }
+
     /// For when Conduit quits.
     func stop() async {
         job?.cancel()
-        await job?.value
+        await finish()
     }
 
     private func run(_ link: URL?) async throws {
