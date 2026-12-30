@@ -6,8 +6,9 @@ struct CDTVersion: Codable, Hashable, Sendable {
     /// Nil for builds made before Conduit kept it.
     let number: String?
 
+    /// Leaves out a build number that says nothing new.
     var text: String {
-        guard let number else { return version }
+        guard let number, number != version else { return version }
         return "\(version) (\(number))"
     }
 }

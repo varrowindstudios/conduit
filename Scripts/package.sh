@@ -14,7 +14,7 @@ project=(-project Conduit.xcodeproj -scheme "Conduit for Mac")
 
 setting() { xcodebuild $project -showBuildSettings 2>/dev/null | sed -n "s/^ *$1 = //p" | head -1 }
 team=$(setting DEVELOPMENT_TEAM)
-version="$(setting MARKETING_VERSION) ($(setting CURRENT_PROJECT_VERSION))"
+version=$(setting MARKETING_VERSION)
 
 echo "Building Conduit $version…"
 xcodebuild $project -configuration Release -destination "generic/platform=macOS" \
