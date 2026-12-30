@@ -1,0 +1,9 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+Config/Local.xcconfig
+Packages/
+*.p8
+*.p12
+*.mobileprovision
+*.cer

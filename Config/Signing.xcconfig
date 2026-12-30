@@ -1,0 +1,10 @@
+// Who signs the apps. To build Conduit yourself, make a file named Local.xcconfig next to this one with your own values:
+//
+//   DEVELOPMENT_TEAM = your team's ID
+//   BUNDLE_ID_PREFIX = com.yourcompany
+//
+// Git leaves that file out.
+DEVELOPMENT_TEAM =
+BUNDLE_ID_PREFIX = com.example
+
+#include? "Local.xcconfig"

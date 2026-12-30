@@ -1,0 +1,43 @@
+<img src="Artwork/Conduit%20Icon.png" width="128" alt="Conduit's icon, a wormhole made of glass panels">
+
+# Conduit
+
+Build your Xcode projects on your Mac and install them on your iPhone, iPad or Apple Vision Pro, wherever you are.
+
+Conduit is a Mac app that lives in the menu bar, and an app for your devices. Choose a project on your device and tap **Run**. Your Mac builds it, and your device installs it. **Archive** uploads a project to TestFlight.
+
+## What you need
+
+- A Mac with macOS 26 and Xcode
+- An iPhone, iPad or Vision Pro with version 26 of its system
+- An Apple account added to Xcode
+- [Tailscale](https://tailscale.com/download), which is free for personal use
+
+The [Installation Guide](Installation%20Guide.md) explains how to set everything up.
+
+## Build it yourself
+
+1. Make a file named `Local.xcconfig` in the `Config` folder, with your own values:
+
+   ```
+   DEVELOPMENT_TEAM = your team's ID
+   BUNDLE_ID_PREFIX = com.yourcompany
+   ```
+
+2. Open `Conduit.xcodeproj` and run **Conduit for Mac**.
+3. Choose **Set Up Conduit…** in its menu. It installs the app on your device.
+
+Conduit uses only Apple's frameworks. There are no packages to download.
+
+## Privacy and security
+
+- Your Mac and your devices talk over your own Tailscale network. Conduit has no server of its own and collects nothing.
+- Only devices signed in to Tailscale with the same account as your Mac can use it.
+- An App Store Connect key stays in your Mac's keychain. Only Xcode's own tool gets to use it.
+- Building a project runs its build scripts, as Xcode does. Only add projects that you trust.
+
+To report a security problem, use **Report a vulnerability** on this repository's **Security** page instead of opening an issue.
+
+## License
+
+[MIT](LICENSE). Conduit isn't affiliated with Apple or Tailscale.
